@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini GCS - Drone Telemetry Dashboard</title>
+
+  <!-- Cesium -->
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.119/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.119/Build/Cesium/Widgets/widgets.css" rel="stylesheet" />
+
+  <!-- Socket.IO - Use compatible version -->
+  <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+
+  <!-- Telemetry Panel -->
+  <div id="telemetry" class="panel">
+    <h3>🚁 Drone Telemetry</h3>
+    <div id="status">
+      Status: <span class="disconnected" id="statusText">Disconnected</span>
+      <br>
+      <small>Mode: <span id="modeText">SIMULATION</span></small>
+      <br>
+      <small>SITL: <span id="sitlStatus">Not Connected</span></small>
+    </div>
+    
+    <div class="telemetry-grid">
+      <div class="telemetry-item">
+        <label>Latitude:</label>
+        <span id="lat">--</span>
+      </div>
+      <div class="telemetry-item">
+        <label>Longitude:</label>
+        <span id="lon">--</span>
+      </div>
+      <div class="telemetry-item">
+        <label>Altitude:</label>
+        <span id="alt">--</span> m
+      </div>
+      <div class="telemetry-item">
+        <label>Speed:</label>
+        <span id="speed">--</span> m/s
+      </div>
+      <div class="telemetry-item">
+        <label>Heading:</label>
+        <span id="heading">--</span>°
+      </div>
+      <div class="telemetry-item">
+        <label>Battery:</label>
+        <span id="battery">--</span>%
+      </div>
+      <div class="telemetry-item">
+        <label>Roll:</label>
+        <span id="roll">--</span>°
+      </div>
+      <div class="telemetry-item">
+        <label>Pitch:</label>
+        <span id="pitch">--</span>°
+      </div>
+    </div>
+  </div>
+
+  <!-- Control Panel -->
+  <div id="controls" class="panel">
+    <h3>🎮 Mission Control</h3>
+    
+    <div class="control-section">
+      <h4>Connection</h4>
+      <button id="connectSitlBtn" class="btn btn-primary">Connect to SITL</button>
+      <button id="simulationModeBtn" class="btn btn-secondary">Switch to Simulation</button>
+    </div>
+
+    <div class="control-section">
+      <h4>Basic Commands</h4>
+      <div class="input-group">
+        <label>Altitude (m):</label>
+        <input type="number" id="takeoffAlt" value="20" min="5" max="100">
+      </div>
+      <button id="takeoffBtn" class="btn btn-success">🛫 Takeoff</button>
+      <button id="rthBtn" class="btn btn-warning">🏠 Return to Home</button>
+      <button id="armBtn" class="btn btn-primary">🔫 Arm Drone</button>
+    </div>
+
+    <div class="control-section">
+      <h4>Move to Position</h4>
+      <div class="input-group">
+        <label>Lat:</label>
+        <input type="number" id="targetLat" value="12.9716" step="0.0001">
+      </div>
+      <div class="input-group">
+        <label>Lon:</label>
+        <input type="number" id="targetLon" value="77.5946" step="0.0001">
+      </div>
+      <div class="input-group">
+        <label>Alt:</label>
+        <input type="number" id="targetAlt" value="50" min="10" max="100">
+      </div>
+      <button id="moveToBtn" class="btn btn-info">🎯 Move to Position</button>
+    </div>
+
+    <div class="control-section">
+      <h4>Mission Planning</h4>
+      <button id="addWaypointBtn" class="btn btn-secondary">➕ Add Waypoint</button>
+      <button id="startMissionBtn" class="btn btn-success">🚀 Start Mission</button>
+      <button id="clearMissionBtn" class="btn btn-danger">🗑️ Clear Mission</button>
+    </div>
+
+    <div id="commandFeedback" class="feedback"></div>
+  </div>
+
+  <!-- Mission Panel -->
+  <div id="mission" class="panel">
+    <h3>🗺️ Active Mission</h3>
+    <div id="waypointsList">
+      <p>No waypoints added</p>
+    </div>
+  </div>
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
